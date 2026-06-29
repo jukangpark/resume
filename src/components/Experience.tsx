@@ -1,0 +1,109 @@
+import { HiArrowUpRight, HiCheckCircle } from 'react-icons/hi2'
+import { Reveal, SectionTitle } from './ui'
+import { experiences, profile, type Experience as ExperienceItem } from '../data/resume'
+
+export default function Experience({
+  id = 'experience',
+  kicker = 'My career',
+  title = 'Career',
+  data = experiences,
+  company = { label: profile.company, href: profile.companyHref },
+}: {
+  id?: string
+  kicker?: string
+  title?: string
+  data?: ExperienceItem[]
+  company?: { label: string; href: string } | null
+}) {
+  return (
+    <section
+      id={id}
+      className="border-t border-[#ffffff10] py-12 text-[var(--white)]"
+    >
+      <div className="mx-auto max-w-5xl">
+        <SectionTitle kicker={kicker} title={title} />
+
+        {company && (
+          <a
+            href={company.href}
+            target="_blank"
+            rel="noreferrer"
+            className="mb-10 inline-flex items-center gap-2 text-[var(--white-icon)] transition-colors hover:text-white"
+          >
+            {company.label}
+            <HiArrowUpRight className="text-sm" />
+          </a>
+        )}
+
+        <div className="space-y-6">
+          {data.map((exp, i) => (
+            <Reveal key={exp.index} delay={i * 0.05}>
+              <article className="rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c] p-6 transition-colors hover:border-[var(--sec)]/40 md:p-7">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-sm text-[var(--sec)]">{exp.index}</span>
+                    <h4 className="text-xl font-semibold md:text-2xl">{exp.title}</h4>
+                  </div>
+                  <span className="text-sm text-[var(--white-icon)]">{exp.period}</span>
+                </div>
+
+                <p className="mt-3 text-sm text-[var(--white-icon)]">{exp.role}</p>
+
+                {exp.manual && (
+                  <a
+                    href={exp.manual.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--white-icon-tr)] px-3 py-1 text-xs text-[var(--white-icon)] transition-colors hover:border-[var(--sec)] hover:text-white"
+                  >
+                    {exp.manual.label} <HiArrowUpRight />
+                  </a>
+                )}
+
+                <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <p className="mb-3 text-xs tracking-widest text-[var(--white-icon)] uppercase">
+                      핵심 기여
+                    </p>
+                    <ul className="space-y-2">
+                      {exp.contributions.map((c) => (
+                        <li key={c.text} className="flex gap-2 text-sm leading-relaxed">
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--sec)]" />
+                          {c.href ? (
+                            <a
+                              href={c.href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[var(--white-icon)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-white hover:decoration-[var(--sec)]"
+                            >
+                              {c.text}
+                            </a>
+                          ) : (
+                            <span className="text-[var(--white-icon)]">{c.text}</span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <p className="mb-3 text-xs tracking-widest text-[var(--white-icon)] uppercase">
+                      성과
+                    </p>
+                    <ul className="space-y-2">
+                      {exp.results.map((r) => (
+                        <li key={r} className="flex gap-2 text-sm leading-relaxed">
+                          <HiCheckCircle className="mt-0.5 shrink-0 text-[var(--sec)]" />
+                          <span className="text-[var(--white-icon)]">{r}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
