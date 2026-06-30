@@ -76,7 +76,7 @@ export default function Navbar() {
             : 'border-transparent bg-[var(--background)]'
         } rounded-t-2xl md:rounded-full`}
       >
-        <ul className="mx-auto flex items-center justify-between gap-6 p-3 md:justify-center md:gap-12">
+        <ul className="mx-auto flex items-center justify-between gap-2 p-3 md:justify-center md:gap-12">
           {items.map((item) => {
             const isActive = active === item.href
             return (
@@ -99,7 +99,7 @@ export default function Navbar() {
                   <span className="flex h-6 w-6 items-center justify-center text-xl md:hidden">
                     {item.icon}
                   </span>
-                  <span className="whitespace-nowrap">{item.label}</span>
+                  <span className="hidden whitespace-nowrap md:block">{item.label}</span>
                 </a>
               </li>
             )
