@@ -320,6 +320,15 @@ export const personalExperiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    title: '코드킹 아카데미',
+    description:
+      'AI로 만드는 웹 서비스 실전 클래스. 만들고 싶은 서비스·자동화하고 싶은 업무를 AI로 직접 만들어 실제 배포까지, 광주 소규모 & 온라인 1:1로 진행하는 교육 브랜드를 직접 기획·개발·운영하고 있습니다.',
+    href: 'https://codekingacademy.jklab.app/',
+    tags: ['React', 'AI', 'Education'],
+    status: '직접 운영중',
+    image: '/projects/codeking-academy.png',
+  },
+  {
     title: 'AI 살롱 광주',
     description:
       '광주에서 AI 활용법을 함께 나누는 소셜 모임 웹사이트. ChatGPT·Claude·Gemini 꿀팁부터 사이드 프로젝트까지, AI 덕후들이 모이는 커뮤니티를 직접 기획·운영하고 있습니다.',
