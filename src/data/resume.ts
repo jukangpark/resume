@@ -270,38 +270,6 @@ export const personalExperiences: Experience[] = [
   },
   {
     index: '03',
-    title: '사고 처리 네비게이션 — 교통사고 대응 가이드',
-    period: '2024',
-    role: '교통사고 발생 시 처리 절차를 단계별로 안내하는 웹 서비스 개발',
-    manual: { label: '사이트 바로가기', href: 'https://sago-nav.jklab.app/' },
-    contributions: [
-      { text: '사고 상황별 행동 가이드를 네비게이션 형태의 단계별 흐름으로 설계' },
-      { text: 'React 기반으로 직관적인 단계 진행 UI 구현' },
-      { text: '당황한 상황에서도 쉽게 따라갈 수 있는 사용자 경험 설계' },
-    ],
-    results: [
-      '교통사고 대응 절차를 단계별로 안내하는 웹 서비스로 배포',
-      '실사용 시나리오를 고려한 정보 구조 · UX 설계 경험',
-    ],
-  },
-  {
-    index: '04',
-    title: '주마고치 — 다마고치 콘셉트 웹 펫 게임',
-    period: '2024',
-    role: '가벼운 인터랙션과 상태 관리로 만든 웹 펫 키우기 게임',
-    manual: { label: '사이트 바로가기', href: 'https://jumagotchi.jklab.app/' },
-    contributions: [
-      { text: '다마고치 콘셉트의 펫 성장 · 상태 변화 로직 설계 및 구현' },
-      { text: 'React 상태 관리 기반의 실시간 인터랙션 구현' },
-      { text: '재미 위주의 가벼운 사이드 프로젝트로 빠르게 기획 및 완성' },
-    ],
-    results: [
-      '아이디어 구상부터 배포까지 단독으로 완성한 사이드 프로젝트',
-      '상태 관리 · 인터랙션 설계에 대한 실험적 경험 축적',
-    ],
-  },
-  {
-    index: '05',
     title: '온리보컬아카데미 — 1:1 맞춤 지도 피드백 시스템',
     period: '2024 — 현재',
     role: '보컬 학원의 1:1 맞춤 지도 피드백 운영을 자동화하는 시스템 기획 및 개발',
@@ -363,24 +331,6 @@ export const projects: Project[] = [
     tags: ['React', 'React Three Fiber', '3D'],
     status: '엔키아 · 운영중',
     image: '/projects/dcim.png',
-  },
-  {
-    title: '사고 처리 네비게이션',
-    description:
-      '교통사고 발생 시 당황하지 않도록 처리 절차를 단계별로 안내하는 웹 서비스. 상황에 맞는 행동 가이드를 네비게이션 형태로 제공합니다.',
-    href: 'https://sago-nav.jklab.app/new/type',
-    tags: ['React', 'Web App'],
-    status: '개인 프로젝트',
-    image: '/projects/sago-nav.png',
-  },
-  {
-    title: '주마고치',
-    description:
-      '다마고치 콘셉트의 웹 펫 키우기 게임. 가벼운 인터랙션과 상태 관리로 만든 재미 위주의 사이드 프로젝트입니다.',
-    href: 'https://jumagotchi.jklab.app/',
-    tags: ['React', 'Game'],
-    status: '개인 프로젝트',
-    image: '/projects/jumagotchi.png',
   },
   {
     title: '온리보컬아카데미',
