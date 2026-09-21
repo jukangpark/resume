@@ -239,7 +239,7 @@ export const personalExperiences: Experience[] = [
     title: 'AI 살롱 광주 — AI 활용 소셜 모임 커뮤니티',
     period: '2025 — 현재',
     role: '광주 지역에서 AI 활용법을 나누는 커뮤니티를 직접 기획 · 개발 · 운영',
-    manual: { label: '사이트 바로가기', href: 'https://ai-salon-one.vercel.app/' },
+    manual: { label: '사이트 바로가기', href: 'https://ai-salon.jklab.app/' },
     contributions: [
       { text: 'React 기반 커뮤니티 웹사이트를 단독으로 기획 및 개발' },
       { text: 'ChatGPT · Claude · Gemini 활용 꿀팁과 사이드 프로젝트를 공유하는 콘텐츠 구조 설계' },
@@ -300,7 +300,7 @@ export const projects: Project[] = [
     title: 'AI 살롱 광주',
     description:
       '광주에서 AI 활용법을 함께 나누는 소셜 모임 웹사이트. ChatGPT·Claude·Gemini 꿀팁부터 사이드 프로젝트까지, AI 덕후들이 모이는 커뮤니티를 직접 기획·운영하고 있습니다.',
-    href: 'https://ai-salon-one.vercel.app/',
+    href: 'https://ai-salon.jklab.app/',
     tags: ['React', 'Community', 'AI'],
     status: '직접 운영중',
     image: '/projects/ai-salon.png',
