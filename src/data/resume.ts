@@ -288,6 +288,15 @@ export const personalExperiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    title: 'Mirrorly (미러리)',
+    description:
+      '셀카 한 장으로 퍼스널 컬러·얼굴형·어울리는 헤어스타일을 분석해 주는 AI 뷰티 서비스. 브라우저 MediaPipe로 사진을 서버에 보내지 않고 분석하고, 정밀 리포트는 비전 LLM이 집필합니다. 기획부터 결제(토스페이먼츠)·배포까지 직접 만들고 운영하고 있습니다.',
+    href: 'https://mirrorly.jklab.app/',
+    tags: ['React', 'MediaPipe', 'AI'],
+    status: '직접 운영중',
+    image: '/projects/mirrorly.png',
+  },
+  {
     title: '코드킹 아카데미',
     description:
       'AI로 만드는 웹 서비스 실전 클래스. 만들고 싶은 서비스·자동화하고 싶은 업무를 AI로 직접 만들어 실제 배포까지, 광주 소규모 & 온라인 1:1로 진행하는 교육 브랜드를 직접 기획·개발·운영하고 있습니다.',
