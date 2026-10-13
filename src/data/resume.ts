@@ -288,6 +288,15 @@ export const personalExperiences: Experience[] = [
 
 export const projects: Project[] = [
   {
+    title: '강이봇',
+    description:
+      '카카오톡 오픈채팅방·그룹방 활성화 챗봇. 채팅 한 줄마다 경험치와 캐시가 쌓이고, 레벨·출석·랭킹부터 167개국 영토 게임까지 160여 개 명령어로 방을 굴립니다. Express + SQLite 봇 서버를 직접 만들어 실제 오픈채팅방에서 매일 운영 중이며, 크몽으로 판매하고 있습니다.',
+    href: 'https://kangi-bot.jklab.app/',
+    tags: ['카카오 챗봇', 'Node.js', 'SQLite'],
+    status: '직접 운영중',
+    image: '/projects/kangi-bot.png',
+  },
+  {
     title: 'Mirrorly (미러리)',
     description:
       '셀카 한 장으로 퍼스널 컬러·얼굴형·어울리는 헤어스타일을 분석해 주는 AI 뷰티 서비스. 브라우저 MediaPipe로 사진을 서버에 보내지 않고 분석하고, 정밀 리포트는 비전 LLM이 집필합니다. 기획부터 결제(토스페이먼츠)·배포까지 직접 만들고 운영하고 있습니다.',
