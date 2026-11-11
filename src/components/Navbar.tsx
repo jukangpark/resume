@@ -31,8 +31,10 @@ export default function Navbar() {
           if (window.innerWidth >= 768) nav.style.width = `${w}px`
         } else {
           setScrolling(false)
-          nav.style.width = '80%'
+          if (window.innerWidth >= 768) nav.style.width = '80%'
         }
+        // 모바일은 CSS 클래스(화면 폭 - 좌우 여백)로 폭을 정한다
+        if (window.innerWidth < 768) nav.style.width = ''
       }
       raf = null
     }
@@ -40,8 +42,12 @@ export default function Navbar() {
       if (!raf) raf = requestAnimationFrame(update)
     }
     window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
     update()
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
   }, [])
 
   // active section
@@ -69,14 +75,14 @@ export default function Navbar() {
     <div className="flex w-full justify-center">
       <nav
         ref={navRef}
-        style={{ width: '80%' }}
-        className={`fixed bottom-0 left-1/2 z-[100] -translate-x-1/2 border backdrop-blur-xl transition-[background-color,border-color,border-radius] duration-300 md:top-6 md:bottom-auto md:w-[80%] ${
+        aria-label="섹션 이동"
+        className={`fixed top-[max(12px,env(safe-area-inset-top))] left-1/2 z-[100] w-[calc(100%-24px)] -translate-x-1/2 rounded-full border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300 md:top-6 md:w-[80%] ${
           scrolling
-            ? 'border-[var(--sec)]/25 bg-[#1a1626e6] shadow-[0_8px_32px_-12px_rgba(164,118,255,0.35)] md:rounded-full'
-            : 'border-transparent bg-[var(--background)]'
-        } rounded-t-2xl md:rounded-full`}
+            ? 'border-[var(--sec)]/25 bg-[#1a1626e6] shadow-[0_8px_32px_-12px_rgba(164,118,255,0.35)]'
+            : 'border-[var(--sec)]/25 bg-[#1a1626e6] md:border-transparent md:bg-[var(--background)] md:shadow-none'
+        }`}
       >
-        <ul className="mx-auto flex items-center justify-between gap-2 p-3 md:justify-center md:gap-12">
+        <ul className="mx-auto flex items-center justify-between gap-1 px-2 py-2 md:justify-center md:gap-12 md:p-3">
           {items.map((item) => {
             const isActive = active === item.href
             return (
@@ -84,7 +90,11 @@ export default function Navbar() {
                 <a
                   href={`#${item.href}`}
                   onClick={go(item.href)}
-                  className={`group relative flex flex-col items-center gap-1 text-xs transition-colors md:text-base ${
+                  aria-label={item.label}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`group relative flex flex-col items-center gap-0.5 rounded-full py-1 text-[10px] transition-colors md:py-0 md:text-base ${
+                    isActive ? 'max-md:bg-[var(--sec)]/15' : ''
+                  } ${
                     isActive
                       ? 'text-[var(--sec-light)]'
                       : 'text-[var(--white-icon)] hover:text-[var(--sec-light)]'
@@ -98,8 +108,11 @@ export default function Navbar() {
                       opacity: isActive ? 1 : 0,
                     }}
                   />
-                  <span className="flex h-6 w-6 items-center justify-center text-xl md:hidden">
+                  <span className="flex h-5 w-5 items-center justify-center text-lg md:hidden">
                     {item.icon}
+                  </span>
+                  <span className="leading-none whitespace-nowrap md:hidden">
+                    {item.label === 'Side Projects' ? 'Side' : item.label}
                   </span>
                   <span className="hidden whitespace-nowrap md:block">{item.label}</span>
                 </a>

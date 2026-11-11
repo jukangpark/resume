@@ -8,7 +8,7 @@ import { personalExperiences } from './data/resume'
 
 export default function App() {
   return (
-    <div className="px-9 pb-20 sm:px-28 md:pb-0 lg:px-20">
+    <div className="px-9 sm:px-28 lg:px-20">
       <Navbar />
       <Hero />
       <Experience />

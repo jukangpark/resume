@@ -15,7 +15,7 @@ const iconFor: Record<string, ReactNode> = {
 
 export default function Hero() {
   return (
-    <section id="home" className="mt-12 text-[var(--white)] md:mt-0">
+    <section id="home" className="mt-24 text-[var(--white)] md:mt-0">
       <div className="mx-auto max-w-5xl space-y-8 pb-14 md:py-36">
         <div className="space-y-4 text-left">
           <p className="shiny-white text-md md:text-lg">Hi, I'm {profile.nameKo}</p>
