@@ -70,6 +70,11 @@ export const techStack: { icon: string; label: string }[] = [
   { icon: 'webpack', label: 'Webpack' },
   { icon: 'nodejs', label: 'Node.js' },
   { icon: 'git', label: 'Git' },
+  { icon: 'docker', label: 'Docker' },
+  { icon: 'nginx', label: 'nginx' },
+  { icon: 'postgresql', label: 'PostgreSQL' },
+  { icon: 'githubactions', label: 'GitHub Actions' },
+  { icon: 'cloudflare', label: 'Cloudflare' },
 ]
 
 // "What I do?" 아코디언
@@ -96,6 +101,14 @@ export const whatIDo: { category: string; items: string[] }[] = [
       'MCP 기반 자연어 인터페이스로 대시보드·파이프라인을 AI로 구동',
       'RuleChain 파이프라인에 LLM·RAG·MCP를 결합한 AI Agent 노드 구현',
       'AI 코딩 에이전트(스킬·서브에이전트)로 개발 생산성 향상',
+    ],
+  },
+  {
+    category: '인프라 & 배포',
+    items: [
+      '홈서버 Docker 기반으로 직접 만든 서비스 십여 개를 운영 (nginx 리버스 프록시 · 내부망 DB)',
+      '서울 AWS Lightsail 프록시 + Tailscale로 입구 이전 — 응답 시작 0.6~1.0s → 0.1s 내외',
+      'self-hosted GitHub Actions CI/CD · blue/green 무중단 배포 · DB 자동 백업',
     ],
   },
   {
@@ -236,6 +249,43 @@ export const experiences: Experience[] = [
 export const personalExperiences: Experience[] = [
   {
     index: '01',
+    title: '강이봇 — 카카오톡 오픈채팅방 활성화 챗봇 (유료 구독 운영)',
+    period: '2026.07 — 현재',
+    role: '카카오톡 오픈채팅방용 봇 서버와 웹 서비스를 단독으로 기획 · 개발 · 운영하고, 크몽에서 판매해 구독형으로 연장 결제를 받는 1인 서비스',
+    manual: { label: '사이트 바로가기', href: 'https://kangi-bot.jklab.app/' },
+    contributions: [
+      { text: 'Iris webhook → chat_id 기반 봇 라우팅 → 명령어 파이프라인 → /reply 송신으로 이어지는 Express + SQLite 봇 서버 설계 · 구현 (명령어 160여 개)' },
+      { text: '같은 이미지를 SITE_KEY 프리셋만 바꿔 방마다 독립 인스턴스로 띄우는 멀티테넌트 구조 설계 — 방별 DB 분리 · 기능 on/off · nginx mirror로 webhook 분배' },
+      { text: '자유질문 기능: 구독 Claude를 감싼 브릿지 서비스와 읽기 전용 MCP 조회 도구 40여 개를 연결해, 방의 대화 · 활동 기록을 근거로 답하게 구현 (질문 1건짜리 토큰 · 도구 화이트리스트로 권한 제한)' },
+      { text: 'React 19 + Vite + Tailwind 웹(명령어 목록 · 통계 · 미니게임 · 지구본 영토 게임 · 벙 정산)과 판매 랜딩 페이지 개발' },
+      { text: '홈서버 Docker 운영 · self-hosted GitHub Actions 자동 배포 · DB 일일 백업(rclone → Google Drive) 등 운영 체계 구축' },
+    ],
+    results: [
+      '크몽 판매 → 유료 구독 고객 확보 및 연장 결제로 지속 매출 발생',
+      '여러 오픈채팅방에서 매일 실사용 중인 서비스를 기획부터 판매 · 고객 응대까지 1인으로 운영',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Mirrorly (미러리) — AI 퍼스널 컬러 · 얼굴형 분석 서비스',
+    period: '2026.09 — 현재',
+    role: '셀카 한 장으로 퍼스널 컬러 · 얼굴 비율 · 헤어스타일을 분석하는 유료 웹 서비스를 기획 · 개발 · 결제 · 사업화까지 단독 수행',
+    manual: { label: '사이트 바로가기', href: 'https://mirrorly.jklab.app/' },
+    contributions: [
+      { text: '브라우저 MediaPipe(WASM 자체 호스팅)로 478개 랜드마크 · 얼굴형 · 피부 Lab 값을 계산해, 무료 분석은 사진을 서버로 보내지 않는 프라이버시 우선 구조 설계' },
+      { text: '정밀 리포트는 비전 LLM이 집필 — 사진은 결제 시 1회만 업로드하고 생성 직후 삭제' },
+      { text: 'pnpm 모노레포(React 19 클라이언트 · Express 5 서버 · zod 공유 타입)로 API 계약을 단일 소스로 관리, PostgreSQL · 구글 로그인(JWT httpOnly 쿠키)' },
+      { text: '토스페이먼츠 V2 결제 연동 및 PG 심사 대응 — 결제 경로 문서 · 이용약관 · 환불정책 페이지 준비' },
+      { text: '통신판매업 신고 · 사이트 사업자 신원정보 표시 · 상표 검토 등 서비스 출시에 필요한 행정 절차 직접 진행' },
+      { text: 'ko/en 다국어, 공유 카드 · OG 이미지 · 인앱 브라우저 대응' },
+    ],
+    results: [
+      '결제까지 붙은 유료 서비스를 약 한 달 만에 단독으로 출시 · 운영',
+      '개발뿐 아니라 결제 · 법적 고지 · 행정까지 서비스 사업화 전 과정 경험',
+    ],
+  },
+  {
+    index: '03',
     title: 'AI 살롱 광주 — AI 활용 소셜 모임 커뮤니티',
     period: '2025 — 현재',
     role: '광주 지역에서 AI 활용법을 나누는 커뮤니티를 직접 기획 · 개발 · 운영',
@@ -252,7 +302,7 @@ export const personalExperiences: Experience[] = [
     ],
   },
   {
-    index: '02',
+    index: '04',
     title: '술개팅 — 광주 소개팅 · 파티 매칭 서비스',
     period: '2024 — 현재',
     role: '로테이션 방식의 술자리 소개팅 · 파티 매칭 웹 서비스 기획 및 개발',
@@ -269,7 +319,7 @@ export const personalExperiences: Experience[] = [
     ],
   },
   {
-    index: '03',
+    index: '05',
     title: '온리보컬아카데미 — 1:1 맞춤 지도 피드백 시스템',
     period: '2024 — 현재',
     role: '보컬 학원의 1:1 맞춤 지도 피드백 운영을 자동화하는 시스템 기획 및 개발',

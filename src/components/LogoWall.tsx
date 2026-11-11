@@ -11,6 +11,11 @@ import {
   SiWebpack,
   SiNodedotjs,
   SiGit,
+  SiDocker,
+  SiNginx,
+  SiPostgresql,
+  SiGithubactions,
+  SiCloudflare,
 } from 'react-icons/si'
 import { LuDrama } from 'react-icons/lu'
 import { techStack } from '../data/resume'
@@ -28,6 +33,11 @@ const icons: Record<string, ReactNode> = {
   webpack: <SiWebpack />,
   nodejs: <SiNodedotjs />,
   git: <SiGit />,
+  docker: <SiDocker />,
+  nginx: <SiNginx />,
+  postgresql: <SiPostgresql />,
+  githubactions: <SiGithubactions />,
+  cloudflare: <SiCloudflare />,
 }
 
 export default function LogoWall() {
