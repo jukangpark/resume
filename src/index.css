@@ -6,6 +6,8 @@
   --white: #dfdfdf;
   --white-icon: #f3f3f398;
   --white-icon-tr: #f3f3f310;
+  --white-body: #f3f3f3c4; /* 카드 본문용 — white-icon보다 대비를 높임 */
+  --sec-light: #c9b0ff;
   --component-bg: #1a1a1a;
 }
 

@@ -72,7 +72,7 @@ export default function Navbar() {
         style={{ width: '80%' }}
         className={`fixed bottom-0 left-1/2 z-[100] -translate-x-1/2 border backdrop-blur-xl transition-[background-color,border-color,border-radius] duration-300 md:top-6 md:bottom-auto md:w-[80%] ${
           scrolling
-            ? 'border-white/10 bg-[var(--component-bg)] md:rounded-full'
+            ? 'border-[var(--sec)]/25 bg-[#1a1626e6] shadow-[0_8px_32px_-12px_rgba(164,118,255,0.35)] md:rounded-full'
             : 'border-transparent bg-[var(--background)]'
         } rounded-t-2xl md:rounded-full`}
       >
@@ -85,10 +85,12 @@ export default function Navbar() {
                   href={`#${item.href}`}
                   onClick={go(item.href)}
                   className={`group relative flex flex-col items-center gap-1 text-xs transition-colors md:text-base ${
-                    isActive ? 'text-white' : 'text-[var(--white-icon)] hover:text-white'
+                    isActive
+                      ? 'text-[var(--sec-light)]'
+                      : 'text-[var(--white-icon)] hover:text-[var(--sec-light)]'
                   }`}
                 >
-                  <span className="hidden h-2 w-2 rounded-full bg-[#A9FF5B] transition-all md:absolute md:top-1/2 md:-left-6 md:-translate-y-1/2 md:block"
+                  <span className="hidden h-2 w-2 rounded-full bg-[var(--sec)] shadow-[0_0_8px_var(--sec)] transition-all md:absolute md:top-1/2 md:-left-6 md:-translate-y-1/2 md:block"
                     style={{
                       transform: isActive
                         ? 'translateY(-50%) scale(1)'

@@ -42,7 +42,7 @@ export default function Projects() {
                     <HiArrowUpRight className="text-2xl" />
                   </span>
                 </div>
-                <p className="mt-2 px-3 text-sm leading-relaxed text-[var(--white-icon)]">
+                <p className="mt-2 px-3 text-[15px] leading-relaxed text-[var(--white-body)]">
                   {p.description}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2 px-3">

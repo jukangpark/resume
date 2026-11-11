@@ -1,5 +1,6 @@
 import { HiArrowUpRight, HiCheckCircle } from 'react-icons/hi2'
 import { Reveal, SectionTitle } from './ui'
+import Highlight from './Highlight'
 import { experiences, profile, type Experience as ExperienceItem } from '../data/resume'
 
 export default function Experience({
@@ -47,7 +48,9 @@ export default function Experience({
                   <span className="text-sm text-[var(--white-icon)]">{exp.period}</span>
                 </div>
 
-                <p className="mt-3 text-sm text-[var(--white-icon)]">{exp.role}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--white-body)] md:text-base">
+                  {exp.role}
+                </p>
 
                 {exp.manual && (
                   <a
@@ -65,21 +68,23 @@ export default function Experience({
                     <p className="mb-3 text-xs tracking-widest text-[var(--white-icon)] uppercase">
                       핵심 기여
                     </p>
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {exp.contributions.map((c) => (
-                        <li key={c.text} className="flex gap-2 text-sm leading-relaxed">
-                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--sec)]" />
+                        <li key={c.text} className="flex gap-2.5 text-[15px] leading-relaxed">
+                          <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[var(--sec)]" />
                           {c.href ? (
                             <a
                               href={c.href}
                               target="_blank"
                               rel="noreferrer"
-                              className="text-[var(--white-icon)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-white hover:decoration-[var(--sec)]"
+                              className="text-[var(--white-body)] underline decoration-white/15 underline-offset-4 transition-colors hover:text-white hover:decoration-[var(--sec)]"
                             >
-                              {c.text}
+                              <Highlight text={c.text} />
                             </a>
                           ) : (
-                            <span className="text-[var(--white-icon)]">{c.text}</span>
+                            <span className="text-[var(--white-body)]">
+                              <Highlight text={c.text} />
+                            </span>
                           )}
                         </li>
                       ))}
@@ -89,11 +94,13 @@ export default function Experience({
                     <p className="mb-3 text-xs tracking-widest text-[var(--white-icon)] uppercase">
                       성과
                     </p>
-                    <ul className="space-y-2">
+                    <ul className="space-y-2.5">
                       {exp.results.map((r) => (
-                        <li key={r} className="flex gap-2 text-sm leading-relaxed">
-                          <HiCheckCircle className="mt-0.5 shrink-0 text-[var(--sec)]" />
-                          <span className="text-[var(--white-icon)]">{r}</span>
+                        <li key={r} className="flex gap-2.5 text-[15px] leading-relaxed">
+                          <HiCheckCircle className="mt-1 shrink-0 text-[var(--sec)]" />
+                          <span className="text-[var(--white)]">
+                            <Highlight text={r} />
+                          </span>
                         </li>
                       ))}
                     </ul>
