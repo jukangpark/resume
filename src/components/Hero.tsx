@@ -21,15 +21,16 @@ export default function Hero() {
           <p className="shiny-white text-md md:text-lg">Hi, I'm {profile.nameKo}</p>
 
           <div className="flex flex-col space-y-5 md:gap-6 lg:flex-row lg:items-start lg:space-y-0 lg:space-x-10">
-            <h1 className="text-4xl leading-tight font-semibold text-pretty text-[var(--white)] md:text-6xl">
-              회사의 발전을 <br className="hidden md:block" />
-              이끌어갈 개발자
+            <h1 className="break-keep text-4xl leading-tight font-semibold text-pretty text-[var(--white)] md:text-6xl">
+              기획부터 납품까지 <br className="hidden md:block" />
+              책임지는 개발자
             </h1>
-            <p className="max-w-xl text-md leading-relaxed text-[var(--white-icon)] md:text-xl">
-              <span className="shiny-sec text-[var(--sec)]">React</span> 기반 5년 차 프론트엔드
-              개발자입니다. ㈜엔키아에서 데이터센터 3D 시각화 솔루션부터 실시간 협업 대시보드
-              빌더까지 핵심 제품을 직접 만들어 왔습니다. Jest · Playwright 기반 테스트와 코드 리뷰
-              문화를 주도하며, 팀과 함께 성장하는 것을 가장 중요하게 생각합니다.
+            <p className="max-w-xl break-keep text-md leading-relaxed text-[var(--white-icon)] md:text-xl">
+              <span className="shiny-sec text-[var(--sec)]">React</span> 기반 4년 차 프론트엔드
+              개발자입니다. ㈜엔키아에서 노코드 대시보드 빌더와 3D 데이터센터 관제 솔루션을 기획
+              단계부터 리드해, 지금도 여러 고객사에 납품되는 제품으로 만들었습니다. 테스트도 협업
+              규칙도 없던 팀에 테스트와 코드 리뷰 문화를 처음 만들며, 팀 생산성을 함께 높이는 일을
+              좋아합니다.
             </p>
           </div>
 
