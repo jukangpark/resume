@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import { FaGithub, FaYoutube, FaInstagram } from 'react-icons/fa'
 import { HiEnvelope } from 'react-icons/hi2'
-import { profile, socials } from '../data/resume'
+import { introHighlights, profile, socials } from '../data/resume'
+import Highlight from './Highlight'
 import LogoWall from './LogoWall'
 import WhatIDo from './WhatIDo'
 import LetterGlitch from './LetterGlitch'
@@ -23,15 +24,28 @@ export default function Hero() {
           <div className="flex flex-col space-y-5 md:gap-6 lg:flex-row lg:items-start lg:space-y-0 lg:space-x-10">
             <h1 className="break-keep text-4xl leading-tight font-semibold text-pretty text-[var(--white)] md:text-6xl">
               기획부터 납품까지 <br className="hidden md:block" />
-              책임지는 개발자
+              책임지는 프론트엔드 개발자
             </h1>
-            <p className="max-w-xl break-keep text-md leading-relaxed text-[var(--white-icon)] md:text-xl">
-              <span className="shiny-sec text-[var(--sec)]">React</span> 기반 4년 차 프론트엔드
-              개발자입니다. ㈜엔키아에서 노코드 대시보드 빌더와 3D 데이터센터 관제 솔루션을 기획
-              단계부터 리드해, 지금도 여러 고객사에 납품되는 제품으로 만들었습니다. 테스트도 협업
-              규칙도 없던 팀에 테스트와 코드 리뷰 문화를 처음 만들며, 팀 생산성을 함께 높이는 일을
-              좋아합니다.
-            </p>
+            <div className="max-w-xl space-y-4">
+              <p className="break-keep text-md leading-relaxed text-[var(--white-icon)] md:text-xl">
+                편집기·시각화 제품을 기획부터 고객사 납품까지 리드해 온 4년 차{' '}
+                <span className="shiny-sec text-[var(--sec)]">React</span>·TypeScript 프론트엔드
+                개발자입니다.
+              </p>
+              <ul className="space-y-2">
+                {introHighlights.map((h) => (
+                  <li
+                    key={h}
+                    className="flex gap-2.5 break-keep text-[15px] leading-relaxed text-[var(--white-body)]"
+                  >
+                    <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-[var(--sec)]" />
+                    <span>
+                      <Highlight text={h} />
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="flex justify-start gap-2 pt-3 md:pt-6">

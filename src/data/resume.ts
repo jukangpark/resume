@@ -8,6 +8,7 @@ export type Experience = {
   manual?: Link
   contributions: { text: string; href?: string }[]
   results: string[]
+  tech?: string
 }
 
 export type Project = {
@@ -40,7 +41,14 @@ export const socials: Link[] = [
 ]
 
 export const about =
-  '제품이 실제로 쓰이는 데까지 책임지는 React·TypeScript 프론트엔드 개발자입니다. (주)엔키아에서 4년 동안 편집기와 시각화 제품을 만들며, 기능 구현을 넘어 기획 단계부터 구조를 설계하고 우선순위와 일정을 정하는 리드 역할을 맡아 왔습니다. 팀 생산성에 관심이 많아, 테스트도 협업 규칙도 없던 팀에 Jest 테스트와 코드 컨벤션·MR 템플릿을 처음 만들었고, 필요한 기술은 직접 찾아 설득해 사내에 퍼뜨렸습니다.'
+  '편집기·시각화 제품을 기획부터 고객사 납품까지 리드해 온 4년 차 React·TypeScript 프론트엔드 개발자입니다.'
+
+// 히어로 간단 소개 불릿 (정본: 8-Career/내 이력서 - dev-resume-kr 스킬 기반.md)
+export const introHighlights: string[] = [
+  '실시간 동시 편집 대시보드 빌더(Builder R3) 프론트엔드 리드: 처음부터 설계해 팀 주력 제품으로 정착, 첫 로딩 2.35초 → 623ms',
+  '3D 데이터센터 관제 솔루션(DOMS) 설계 주도: 신제품을 삼성카드·LG CNS 등 대기업에 납품해 회사 핵심 매출원으로 성장',
+  '카카오톡 챗봇(강이봇) 1인 창업: 누적 사용자 약 2,000명, 판매 시작 2개월 만에 유료 고객 8곳',
+]
 
 export const stats = [
   { value: '4년', label: '프론트엔드 개발' },
@@ -102,78 +110,55 @@ export const whatIDo: { category: string; items: string[] }[] = [
 export const experiences: Experience[] = [
   {
     index: '01',
-    title: 'Builder R3 단독 배포판 전환 — 프론트엔드 리드',
-    period: '2026.05 — 2026.08',
-    role: '회사 통합 제품 POLESTAR10의 정식 릴리즈가 계속 늦어져 그 안에 묶인 빌더도 고객사에 나갈 수 없게 되자, 빌더를 단독 설치 제품으로 떼어 냈습니다. 회사 방침에 따라 사내 프레임워크 제거와 MongoDB → PostgreSQL 전환도 함께 해야 했고, 일정이 가장 큰 제약이라 AI 코딩 도구를 적극 활용해 빠르게 구축하고 출시 안정성에 집중했습니다.',
+    title: 'Builder R3 — 실시간 동시 편집 대시보드 빌더 (프론트엔드 리드)',
+    period: '2023.06 — 2026.08',
+    role: 'FE 2명(리드 본인, 신입 1) + BE 1명으로 시작',
+    manual: { label: '사용자 매뉴얼', href: 'https://jkng-96.gitbook.io/devlog/home/r3' },
     contributions: [
-      { text: '실시간 동기화 서버(Yorkie)를 걷어내고 REST 자동저장·편집 잠금으로 전환 — Yorkie의 doc.update 인터페이스를 흉내 낸 로컬 문서 계층으로 수백 곳의 호출부를 고치지 않고 단계적으로 교체' },
-      { text: '데이터 파이프라인 편집기(React Flow)를 독립 앱(RuleChain2)으로 분리' },
-      { text: '무인 관제 화면이 토큰 만료로 멈추던 결함을 선제 갱신·재발급 후 재시도로 해결' },
+      { text: 'Yorkie(CRDT) 변경 반영을 행위 단위로 바꿔 레이어 1,428개 대시보드 첫 로딩 2.35초 → 623ms', href: 'https://jkng-96.gitbook.io/devlog/home/crdt' },
+      { text: '커맨드 패턴으로 남의 작업은 되돌리지 않는 실시간 동시 협업 undo/redo 구현 (history 모듈 기여도 약 74%)' },
+      { text: '코드 스플리팅·지연 로딩으로 초기 로드 번들 26.16MB → 7.79MB', href: 'https://jkng-96.gitbook.io/devlog/home/code-splitting' },
+      { text: '스키마만 쓰면 새 위젯이 추가되는 JSON Schema 설정 구조 설계, 사내 처음 ajv 검증 도입·확산' },
+      { text: 'Jest를 도입해 단위 테스트 1,200여 개 작성, 코드 컨벤션·MR 템플릿으로 코드 리뷰 정착' },
     ],
-    results: ['약 3개월 만에 안정적으로 출시해 실제 고객사 납품까지 진행'],
+    results: ['UI/UX 기획부터 프론트엔드 설계까지 맡아 팀 주력 제품으로 정착 (2024.07 정식 릴리즈)'],
+    tech: 'React, TypeScript, Recoil, react-konva, Yorkie(CRDT), react-jsonschema-form, ajv, Jest, Webpack',
   },
   {
     index: '02',
-    title: 'POLESTAR10 위젯 컴포넌트 개발 (타 팀 지원 · 해외 외주사 협업)',
-    period: '2025.05 — 2026.08',
-    role: '소속 팀이 아닌 통합 신제품 팀을 지원한 과제입니다. 베트남 외주 개발사(NTQ), 다른 팀 백엔드 개발자와 모두 원격으로 협업했습니다.',
-    manual: { label: '사용자 매뉴얼', href: 'https://jkng-96.gitbook.io/devlog/home/undefined-8' },
-    contributions: [
-      { text: '개발 전에 컴포넌트별 요구사항과 인터페이스를 먼저 맞추는 데 집중' },
-      { text: 'TopN · 이퀄라이저 · 실린더 · 스피드 · 게이지 차트 위젯 5종 개발' },
-      { text: '다른 팀 백엔드 개발자와 소통하며 연동' },
-    ],
-    results: ['다른 팀 · 외주사와의 원격 협업에서도 5종을 문제없이 납품해 협업 역량 검증'],
-  },
-  {
-    index: '03',
-    title: 'Builder R3 로더(데이터 수집) 기능 통합',
-    period: '2025.05 — 2025.07',
-    role: '빌더와 따로 운영되던 Loader 앱의 데이터 수집 설정 흐름을 빌더 안으로 옮겼습니다.',
-    contributions: [
-      { text: '기획 · UI/UX 설계 단계부터 참여해 수집 설정 흐름을 빌더 안으로 이동' },
-      { text: '데이터 스키마 설계와 API 연동' },
-    ],
-    results: ['약 2개월 만에 통합해 빌더 하나에서 수집부터 시각화까지 설정'],
-  },
-  {
-    index: '04',
-    title: 'Builder R3 — 노코드 대시보드 빌더 프론트엔드 리드',
-    period: '2023.06 — 2026.08',
-    role: '팀(시각화개발팀)의 주력 판매 제품은 고객사 모니터링 대시보드이고, 빌더는 이를 만드는 핵심 사내 도구입니다. 기존 Angular 기반 빌더(R2)는 업데이트와 개선이 멈춰 UI/UX가 불편하고 undo/redo도 없어 실무에서 쓰기 어려웠고, 이를 대체하기 위해 React로 새로 만든 것이 Builder R3입니다. 프론트엔드 2명(리드인 저, 신입 1명)과 백엔드 1명으로 시작했습니다.',
-    manual: { label: '사용자 매뉴얼', href: 'https://jkng-96.gitbook.io/devlog/home/r3' },
-    contributions: [
-      { text: '무한 캔버스 · 위젯 배치 · 설정 패널 등 주요 기능의 UI/UX 기획에 참여하고, 기능별 컴포넌트 구조와 데이터 스키마 설계를 주도' },
-      { text: '기능 우선순위를 정해 공수를 나누고, 팀 KPI 일정에 맞춰 여유 기간을 두고 배분' },
-      { text: '테스트도 협업 규칙도 없던 팀에 프로젝트 시작부터 Jest를 도입(커버리지 80.87%)하고, 코드 컨벤션 · Contributing 문서 · MR 템플릿으로 코드 리뷰 정착' },
-      { text: '협업 편집 undo/redo — 스냅샷 방식이 다른 사용자의 작업까지 되돌리던 문제를 커맨드 패턴으로 풀어, 커맨드 20여 종과 협업 예외 처리 구현' },
-      { text: 'Recoil selectorFamily로 바뀐 노드만 리렌더, 코드 스플리팅으로 첫 로드 개선', href: 'https://jkng-96.gitbook.io/devlog/home/code-splitting' },
-      { text: 'react-konva 캔버스(줌 · 패닝 · 가이드라인 · 스냅), CRDT 오픈소스 Yorkie 기반 동시 편집 훅' },
-      { text: 'JSON Schema 설정 폼 — 빌더 버전이 바뀌어도 런타임에 스키마만으로 대응하고, 새 컴포넌트는 스키마만 작성하면 추가되도록 설계' },
-      { text: '사내에 런타임 데이터 검증이 전혀 없던 상황에서 ajv 기반 JSON Schema 검증을 처음 찾아 도입하고, 필요성을 설득해 다른 제품에도 확산' },
-    ],
-    results: [
-      '6개월 만에 운영 가능한 수준으로 개발',
-      'R2를 완전히 대체해 팀의 핵심 제품으로 자리 잡음',
-      '이 빌더로 만든 대시보드는 퇴사 후인 지금도 여러 고객사에 지속적으로 납품 중',
-      '전남대학교 데이터센터 현장 구축에 직접 참여',
-    ],
-  },
-  {
-    index: '05',
-    title: 'DOMS — 3D 데이터센터 관제 솔루션 개발 및 구축',
+    title: 'DOMS — 3D 데이터센터 관제 솔루션 (편집기·3D 설계 주도)',
     period: '2022.06 — 2024.01',
-    role: '회사 신사업으로 시작한 3D 데이터센터 관제 솔루션입니다. UI 개발자 3명 · 백엔드 2명 중 편집기(빌더)의 전체 구조와 3D 구조 설계를 주도했습니다.',
+    role: 'UI 3명 + BE 2명, 회사 신사업',
     contributions: [
-      { text: '고객사별 좌표계 일반화 — 고객사마다 전산실 원점 · 통로 간격 · 랙 코드 체계가 달라 코드에 예외 분기가 쌓이던 문제를, 차이를 기준점 · 간격 · 오프셋 파라미터로 뽑아 빌더 설정으로 옮기고 좌표 변환을 한 함수로 통합해 해결', href: 'https://jkng-96.gitbook.io/devlog/home/3d-1' },
-      { text: '장시간 관제 안정화 — 24시간 켜 두는 화면의 메모리 증가 결함을 변화가 있을 때만 그리는 렌더 방식으로 해결하고, 텍스처 · 머티리얼 공유와 그래픽 옵션으로 저사양 현장 대응' },
-      { text: 'React Three Fiber 기반 3D 랙 모델링과 3D 대시보드 노코드 빌더 개발' },
-      { text: 'JWT 토큰 동시 재발행 처리', href: 'https://jkng-96.gitbook.io/devlog/home/jwt' },
+      { text: '고객사마다 다른 랙 좌표계를 3D에 올리는 공통 좌표계 스키마 설계', href: 'https://jkng-96.gitbook.io/devlog/home/3d-1' },
+      { text: '코드 없이 고객사 3D 관제 대시보드를 만드는 빌더 UI/UX 설계 주도' },
+      { text: '고객사 현장의 저사양 PC에서도 3D 관제 화면이 돌아가도록 그래픽 최적화' },
+      { text: '효성·KLID 등 고객사 현장 구축에 직접 참여해 요구사항을 듣고 제품에 반영' },
     ],
-    results: [
-      '새 고객사도 코드 수정 없이 설정만으로 구축',
-      '효성 · KLID · LG CNS · 삼성카드 구축으로 이어져 DOMS가 회사의 새 매출원으로 자리 잡는 데 기여',
+    results: ['신사업 제품을 삼성카드·LG CNS 등 대기업에 납품, 핵심 매출원으로 성장'],
+    tech: 'React, React Three Fiber, Three.js, drei, Recoil, JavaScript',
+  },
+]
+
+// 제이케이랩 (1인 사업자) 경력
+export const jklabCompany: Link = { label: '제이케이랩 · 대표 / 1인 개발 · 2026.08 ~ 현재', href: 'https://jklab.app' }
+
+export const jklabExperiences: Experience[] = [
+  {
+    index: '01',
+    title: '강이봇 — 카카오톡 챗봇 (기획·개발·판매)',
+    period: '2026.08 — 현재',
+    role: '1인 기획·개발·판매',
+    manual: { label: '사이트 바로가기', href: 'https://kangi-bot.jklab.app/' },
+    contributions: [
+      { text: 'Claude Code로 1인 개발: 설계·검증은 직접 맡아 4개월간 명령어 220여 개 개발' },
+      { text: '이미지 렌더가 다른 메시지를 막던 병목을 워커 스레드로 분리, k6 부하 테스트에서 일반 메시지 p95 1,122ms → 24ms' },
+      { text: 'Jest 테스트 약 1,800개로 배포마다 기존 기능을 검증하며 안정적으로 운영' },
+      { text: '잦은 배포에도 서비스가 끊기지 않도록 blue/green 무중단 배포 구성' },
+      { text: '크몽 판매부터 운영·마케팅·고객 응대(CS)까지 1인으로 수행' },
     ],
+    results: ['유료 구독 서비스로 판매: 커뮤니티 11곳 누적 사용자 약 2,000명, 판매 시작 2개월 만에 유료 고객 8곳'],
+    tech: 'TypeScript, Node.js, Express, React, SQLite, Docker, Jest, GitHub Actions, Claude Code',
   },
 ]
 
@@ -186,13 +171,14 @@ export const personalExperiences: Experience[] = [
     role: '오픈채팅방 방장들이 방을 활성화하는 데 쓰는 챗봇을 직접 기획해 월 구독으로 판매하고 있습니다. 1인 개발이라 AI 코딩 도구를 적극 활용했습니다.',
     manual: { label: '사이트 바로가기', href: 'https://kangi-bot.jklab.app/' },
     contributions: [
-      { text: '레벨 · 출석 · 랭킹 · 미니게임 등 명령어 160여 개 기획 · 개발' },
+      { text: '레벨 · 출석 · 랭킹 · 미니게임 등 명령어 220여 개 기획 · 개발' },
       { text: 'React로 소개 사이트와 방장용 관리 페이지 개발' },
       { text: '홈서버에서 직접 운영하며 배포부터 장애 대응까지 경험하고, 고객 요청을 받아 기능을 고치며 운영' },
     ],
     results: [
       '출시 몇 달 만에 매달 구독료가 들어오는 서비스로 성장',
-      '2026년 12월 기준 11개 방에서 누적 약 2,200명이 사용, 누적 약 160만 건의 메시지 처리',
+      '2026년 12월 기준 커뮤니티 11곳 · 누적 사용자 약 2,000명',
+      '누적 약 136만 건의 메시지 처리',
     ],
   },
   {
@@ -250,9 +236,9 @@ export const projects: Project[] = [
   {
     title: '강이봇',
     description:
-      '카카오톡 오픈채팅방 활성화 챗봇. 레벨·출석·랭킹·미니게임 등 160여 개 명령어로 방을 굴립니다. 월 구독으로 판매해 2026년 12월 기준 11개 방에서 누적 약 2,200명이 쓰고 있습니다.',
+      '카카오톡 오픈채팅방 활성화 챗봇. 레벨·출석·랭킹·미니게임 등 220여 개 명령어로 방을 굴립니다. 월 구독으로 판매해 2026년 12월 기준 커뮤니티 11곳에서 누적 약 2,000명이 쓰고, 누적 약 136만 건의 메시지를 처리했습니다.',
     href: 'https://kangi-bot.jklab.app/',
-    tags: ['카카오 챗봇', 'Node.js', 'SQLite'],
+    tags: ['카카오 챗봇', 'Node.js', 'TypeScript', 'SQLite'],
     status: '직접 운영중',
     image: '/projects/kangi-bot.png',
   },

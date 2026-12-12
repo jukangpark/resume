@@ -1,14 +1,27 @@
 import { HiArrowUpRight, HiCheckCircle } from 'react-icons/hi2'
 import { Reveal, SectionTitle } from './ui'
 import Highlight from './Highlight'
-import { experiences, profile, type Experience as ExperienceItem } from '../data/resume'
+import {
+  experiences,
+  jklabCompany,
+  jklabExperiences,
+  profile,
+  type Experience as ExperienceItem,
+} from '../data/resume'
+
+type Group = { company: { label: string; href: string } | null; data: ExperienceItem[] }
+
+const careerGroups: Group[] = [
+  { company: { label: profile.company, href: profile.companyHref }, data: experiences },
+  { company: jklabCompany, data: jklabExperiences },
+]
 
 export default function Experience({
   id = 'experience',
   kicker = 'My career',
   title = 'Career',
-  data = experiences,
-  company = { label: profile.company, href: profile.companyHref },
+  data,
+  company = null,
 }: {
   id?: string
   kicker?: string
@@ -16,6 +29,7 @@ export default function Experience({
   data?: ExperienceItem[]
   company?: { label: string; href: string } | null
 }) {
+  const groups: Group[] = data ? [{ company, data }] : careerGroups
   return (
     <section
       id={id}
@@ -24,20 +38,22 @@ export default function Experience({
       <div className="mx-auto max-w-5xl">
         <SectionTitle kicker={kicker} title={title} />
 
-        {company && (
+        {groups.map((group, gi) => (
+          <div key={gi} className={gi > 0 ? 'mt-14' : undefined}>
+        {group.company && (
           <a
-            href={company.href}
+            href={group.company.href}
             target="_blank"
             rel="noreferrer"
             className="mb-10 inline-flex items-center gap-2 text-[var(--white-icon)] transition-colors hover:text-white"
           >
-            {company.label}
+            {group.company.label}
             <HiArrowUpRight className="text-sm" />
           </a>
         )}
 
         <div className="space-y-6">
-          {data.map((exp, i) => (
+          {group.data.map((exp, i) => (
             <Reveal key={exp.index} delay={i * 0.05}>
               <article className="rounded-2xl border border-[var(--white-icon-tr)] bg-[#1414149c] p-6 transition-colors hover:border-[var(--sec)]/40 md:p-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -106,10 +122,18 @@ export default function Experience({
                     </ul>
                   </div>
                 </div>
+
+                {exp.tech && (
+                  <p className="mt-6 text-sm leading-relaxed text-[var(--white-icon)]">
+                    사용 기술 · {exp.tech}
+                  </p>
+                )}
               </article>
             </Reveal>
           ))}
         </div>
+          </div>
+        ))}
       </div>
     </section>
   )
