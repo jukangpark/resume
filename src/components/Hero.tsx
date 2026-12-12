@@ -21,12 +21,13 @@ export default function Hero() {
         <div className="space-y-4 text-left">
           <p className="shiny-white text-md md:text-lg">Hi, I'm {profile.nameKo}</p>
 
-          <div className="flex flex-col space-y-5 md:gap-6 lg:flex-row lg:items-start lg:space-y-0 lg:space-x-10">
-            <h1 className="break-keep text-4xl leading-tight font-semibold text-pretty text-[var(--white)] md:text-6xl">
-              기획부터 납품까지 <br className="hidden md:block" />
-              책임지는 프론트엔드 개발자
+          <div className="flex flex-col space-y-6 md:space-y-8">
+            <h1 className="break-keep text-4xl leading-tight font-semibold text-[var(--white)] md:text-6xl">
+              <span className="md:whitespace-nowrap">기획부터 납품까지</span>{' '}
+              <br className="hidden md:block" />
+              <span className="md:whitespace-nowrap">책임지는 프론트엔드 개발자</span>
             </h1>
-            <div className="max-w-xl space-y-4">
+            <div className="max-w-4xl space-y-4">
               <p className="break-keep text-md leading-relaxed text-[var(--white-icon)] md:text-xl">
                 편집기·시각화 제품을 기획부터 고객사 납품까지 리드해 온 4년 차{' '}
                 <span className="shiny-sec text-[var(--sec)]">React</span>·TypeScript 프론트엔드
